@@ -1,0 +1,36 @@
+name: Build AR Chemistry APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  buildForAndroid:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: AR-Chemistry/Library
+          key: Library-Android-${{ hashFiles('AR-Chemistry/Assets/**', 'AR-Chemistry/Packages/**', 'AR-Chemistry/ProjectSettings/**') }}
+          restore-keys: Library-Android-
+
+      - name: Build Android APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: AR-Chemistry
+          targetPlatform: Android
+          androidAppBundle: false
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AR-Chemistry-APK
+          path: build/Android
