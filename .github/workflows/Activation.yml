@@ -4,12 +4,14 @@ on:
 jobs:
   activation:
     runs-on: ubuntu-latest
+    container:
+      image: unityci/editor:ubuntu-2022.3.10f1-base-3
     steps:
-      - name: Request manual activation file
-        id: getManualLicenseFile
-        uses: game-ci/unity-request-activation-file@v3
+      - name: Generate ALF file
+        run: |
+          unity-editor -batchmode -nographics -createManualActivationFile -logfile /dev/stdout || true
       - name: Expose as artifact
         uses: actions/upload-artifact@v4
         with:
           name: ManualActivationFile
-          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
+          path: "*.alf"
