@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.ptc.vuforia.engine": "file:com.ptc.vuforia.engine-10.27.3.tgz",
+    "com.ptc.vuforia.engine": "file:com.ptc.vuforia.engine-11.4.4.tgz",
     "com.unity.cinemachine": "2.9.7",
     "com.unity.collab-proxy": "2.5.2",
     "com.unity.feature.development": "1.0.1",
